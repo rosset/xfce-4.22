@@ -7,54 +7,44 @@ Version:        4.21.2
 Release:        %autorelease
 Summary:        Utility library for the Xfce4 desktop environment
 
-# Automatically converted from old format: LGPLv2+ - review is highly recommended.
-License:        LicenseRef-Callaway-LGPLv2+
+License:        LGPL-2.0-or-later
 URL:            http://www.xfce.org/
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+Source: https://archive.xfce.org/xfce/4.22pre1/src/libxfce4util-4.21.2.tar.xz
 #VCS: git:git://git.xfce.org/xfce/libxfce4util
 
 BuildRequires:  gcc-c++
-BuildRequires:  pkgconfig(glib-2.0) >= 2.24.0
+BuildRequires:  meson
+BuildRequires:  ninja-build
+BuildRequires:  pkgconfig(glib-2.0) >= 2.80.0
 BuildRequires:  gettext
-BuildRequires:  intltool
-BuildRequires:  gtk-doc
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  vala
-BuildRequires:  make
 
 %description
 This package includes basic utility non-GUI functions for Xfce4.
 
 %package devel
-Summary: Developpment tools for libxfce4util library
+Summary: Development tools for libxfce4util library
 Requires: %{name} = %{version}-%{release}
 Requires: glib2-devel
 Requires: gtk3-devel
 Requires: pkgconfig
 
 %description devel
-This package includes static libraries and header files for the
-libxfce4util library.
+This package includes header files for the libxfce4util library.
 
 %prep
 %setup -q
 
 %build
-%configure --disable-static
-# Remove rpaths
-sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
-sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-export LD_LIBRARY_PATH="`pwd`/libxfce4util/.libs"
-
-%make_build
+%meson \
+  -Dintrospection=true \
+  -Dvala=enabled \
+  -Dgtk-doc=false
+%meson_build
 
 %install
-%make_install
-
-# kevin identified the issue - fixes wrong library permissions
-chmod 755 %{buildroot}/%{_libdir}/*.so
-
-rm -f %{buildroot}%{_libdir}/*.la
+%meson_install
 
 %find_lang %{name}
 
@@ -62,18 +52,18 @@ rm -f %{buildroot}%{_libdir}/*.la
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %{_libdir}/lib*.so.*
 %{_sbindir}/xfce4-kiosk-query
 %{_libdir}/girepository-1.0/%{namespc}-1.0.typelib
 %{_datadir}/gir-1.0/%{namespc}-1.0.gir
 %{_datadir}/vala/vapi/%{name}-1.0.vapi
+%{_datadir}/vala/vapi/%{name}-1.0.deps
 
 %files devel
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/xfce4
-%doc %{_datadir}/gtk-doc/
 
 %changelog
 %autochangelog
