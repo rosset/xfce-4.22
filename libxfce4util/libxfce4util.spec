@@ -1,4 +1,4 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 %global namespc Libxfce4util
 
 Name:           libxfce4util
@@ -10,6 +10,10 @@ License:        LGPL-2.0-or-later
 URL:            http://www.xfce.org/
 Source: https://archive.xfce.org/xfce/4.22pre1/src/libxfce4util-4.21.2.tar.xz
 #VCS: git:git://git.xfce.org/xfce/libxfce4util
+
+# EPEL 10 ships gobject-introspection 1.79.1; upstream requires >= 1.80.1
+# only as a version check (gnome.generate_gir does not use the dependency).
+Patch0: libxfce4util-4.21.2-gir-version.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -33,7 +37,7 @@ Requires: pkgconfig
 This package includes header files for the libxfce4util library.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 %meson \
