@@ -1,0 +1,28 @@
+# Tier 0 (build tools)
+xfce4-dev-tools
+
+# Tier 1 (base libraries)
+libxfce4util
+xfconf
+libxfce4ui
+garcon
+exo
+libxfce4windowing
+
+# Tier 2 (display manager & core desktop)
+lightdm
+lightdm-gtk
+xfce4-panel
+xfwm4
+xfdesktop
+xfce4-settings
+xfce4-session
+xfce4-appfinder
+
+# Tier 3 (apps & daemons)
+thunar
+thunar-volman
+tumbler
+xfce4-power-manager
+xfce4-terminal
+xfce4-notifyd

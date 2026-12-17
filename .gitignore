@@ -1,0 +1,9 @@
+# Build artifacts & tarballs
+*.tar.*
+*.tgz
+*.zip
+*.rpm
+*.src.rpm
+build/
+results/
+.build/
