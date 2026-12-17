@@ -7,11 +7,12 @@ WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TIERS_FILE="${WORKDIR}/build-tiers.txt"
 GITHUB_REPO="${GITHUB_REPO:-https://github.com/rosset/xfce-4.22.git}"
 ONLY_TIER=""
+ONLY_PKGS=()
 DRY_RUN=0
 FORCE=0
 
 usage() {
-  echo "Usage: $(basename "$0") [-p OWNER/NAME] [-c CHROOT1,CHROOT2] [-t N] [-n] [--force]"
+  echo "Usage: $(basename "$0") [-p OWNER/NAME] [-c CHROOT1,CHROOT2] [-t N] [--pkg NAME]... [-n] [--force]"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -19,6 +20,7 @@ while [[ $# -gt 0 ]]; do
     -p|--project) COPR_PROJECT="$2"; shift 2 ;;
     -c|--chroot)  CHROOTS_CSV="$2"; shift 2 ;;
     -t|--tier)    ONLY_TIER="$2"; shift 2 ;;
+    --pkg|--package) ONLY_PKGS+=("$2"); shift 2 ;;
     -f|--file)    TIERS_FILE="$2"; shift 2 ;;
     -n|--dry-run) DRY_RUN=1; shift ;;
     --force)      FORCE=1; shift ;;
@@ -26,6 +28,16 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1"; usage; exit 1 ;;
   esac
 done
+
+pkg_selected() {
+  local target="$1"
+  [[ ${#ONLY_PKGS[@]} -eq 0 ]] && return 0
+  local p
+  for p in "${ONLY_PKGS[@]}"; do
+    [[ "$p" == "$target" ]] && return 0
+  done
+  return 1
+}
 
 IFS=',' read -r -a CHROOTS <<< "$CHROOTS_CSV"
 CHROOT_ARGS=()
@@ -68,9 +80,15 @@ submit_tier() {
     return 0
   fi
 
-  echo ""; echo "=== ${tier_name} (${#pkgs[@]} packages) ==="
-  local to_build=() build_ids=()
+  local matched_pkgs=()
   for pkg in "${pkgs[@]}"; do
+    pkg_selected "$pkg" && matched_pkgs+=("$pkg")
+  done
+  [[ ${#matched_pkgs[@]} -eq 0 ]] && return 0
+
+  echo ""; echo "=== ${tier_name} (${#matched_pkgs[@]} packages) ==="
+  local to_build=() build_ids=()
+  for pkg in "${matched_pkgs[@]}"; do
     local spec="${WORKDIR}/${pkg}/${pkg}.spec"
     [[ -f "$spec" ]] || { echo "[WARN] Missing $spec, skipping"; continue; }
 
