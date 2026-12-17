@@ -7,6 +7,9 @@ License:        GPL-2.0-or-later
 URL:            http://www.xfce.org/
 Source: https://archive.xfce.org/xfce/4.22pre1/src/xfconf-4.21.3.tar.xz
 
+# EPEL 10 ships gobject-introspection 1.79.1; upstream requires >= 1.80.1
+Patch1: 0001-lower-gobject-introspection-version-requirement.patch
+
 BuildRequires:  gcc
 BuildRequires:  meson
 BuildRequires:  glib2-devel
@@ -17,9 +20,6 @@ BuildRequires:  vala
 BuildRequires:  systemd-rpm-macros
 
 Requires:       dbus
-
-Obsoletes:      libxfce4mcs < 4.4.3-3
-Obsoletes:      xfconf-perl < 4.13.8
 
 %description
 Xfconf is a hierarchical (tree-like) configuration system where the
@@ -39,7 +39,7 @@ This package includes the libraries and header files you will need
 to compile applications for xfconf.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %meson -Dtests=false -Dgtk-doc=false

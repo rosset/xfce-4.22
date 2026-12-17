@@ -1,0 +1,23 @@
+Subject: [PATCH] Lower gobject-introspection version requirement
+
+EPEL 10 ships gobject-introspection 1.79.1, which is sufficient for
+building the Xfconf-0.gir. Relax the requirement from 1.80.1 to 1.79.0
+so the package builds on EPEL 10.
+
+---
+ meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/meson.build b/meson.build
+index 1234567..89abcde 100644
+--- a/meson.build
++++ b/meson.build
+@@ -22,7 +22,7 @@ dependency_versions = {
+   'glib': '>= 2.80.0',
+   'xfce4': '>= 4.20.0',
+ 
+-  'gir': '>= 1.80.1',
++  'gir': '>= 1.79.0',
+ }
+ 
+ glib = dependency('glib-2.0', version: dependency_versions['glib'])
