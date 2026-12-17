@@ -11,6 +11,7 @@ URL:            https://docs.xfce.org/xfce/xfce4-dev-tools/start
 #VCS git:https://gitlab.xfce.org/xfce/xfce4-dev-tools.git
 Source0:        https://archive.xfce.org/xfce/%{xfceversion}/src/%{name}-%{version}.tar.xz
 
+BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
 BuildRequires:  gettext-devel
 BuildRequires:  glib2-devel
