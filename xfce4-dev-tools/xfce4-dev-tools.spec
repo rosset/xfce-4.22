@@ -1,5 +1,5 @@
 %global prerel pre1
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           xfce4-dev-tools
 Version:        4.21.4

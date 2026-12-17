@@ -1,5 +1,4 @@
 %global xfceversion 4.22pre1
-
 %global namespc Libxfce4util
 
 Name:           libxfce4util
@@ -34,7 +33,7 @@ Requires: pkgconfig
 This package includes header files for the libxfce4util library.
 
 %prep
-%setup -q
+%autosetup
 
 %build
 %meson \
