@@ -20,7 +20,7 @@ xfce4-session
 xfce4-appfinder
 
 # Tier 3 (apps & daemons)
-thunar
+Thunar
 thunar-volman
 tumbler
 xfce4-power-manager
