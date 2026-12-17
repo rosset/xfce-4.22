@@ -48,7 +48,7 @@ for raw_target in "${TARGETS[@]}"; do
       ;;
     el10|epel10|ol10|epel-10*)
       TARGET="epel10"
-      MOCK_CFG="${MOCKCFG_DIR}/xfce-4.22-el10.cfg"
+      MOCK_CFG="${MOCKCFG_DIR}/xfce-4.22-epel10.cfg"
       ;;
     *)
       echo "ERROR: Unknown target '$raw_target' (use 'rawhide', 'f45', or 'epel10')." >&2
