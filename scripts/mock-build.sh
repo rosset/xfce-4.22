@@ -54,10 +54,17 @@ mock -r "$MOCK_CFG" \
   --sources "$PKG_DIR" \
   "${EXTRA_ARGS[@]}"
 
-# Mirror built RPMs into ~/rpmbuild/RPMS/
+# Mirror built RPMs into ~/rpmbuild/RPMS/${TARGET} and refresh local repo metadata
 RESULT_DIR="/var/lib/mock/xfce-4.22-${TARGET}-x86_64/result"
 if [[ -d "$RESULT_DIR" ]]; then
   DEST_DIR="${HOME}/rpmbuild/RPMS/${TARGET}"
   mkdir -p "$DEST_DIR"
   cp -v "${RESULT_DIR}"/*.rpm "$DEST_DIR/"
+
+  if command -v createrepo_c >/dev/null 2>&1; then
+    echo "=== Updating local repo metadata in ${DEST_DIR} ==="
+    createrepo_c --update "$DEST_DIR"
+  else
+    echo "WARNING: createrepo_c not found; run 'sudo dnf install -y createrepo_c' to update repo metadata." >&2
+  fi
 fi
