@@ -1,24 +1,17 @@
-%global xfceversion 4.22pre1
-
 Name:           xfconf
 Version:        4.21.3
 Release:        %autorelease
 Summary:        Hierarchical configuration system for Xfce
 
-# Automatically converted from old format: GPLv2 - review is highly recommended.
-License:        GPL-2.0-only
+License:        GPL-2.0-or-later
 URL:            http://www.xfce.org/
-#VCS git:git://git.xfce.org/xfce/xfconf
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+Source: https://archive.xfce.org/xfce/4.22pre1/src/xfconf-4.21.3.tar.xz
 
-BuildRequires:  make
+BuildRequires:  gcc
+BuildRequires:  meson
 BuildRequires:  glib2-devel
-BuildRequires:  pkgconfig(libxfce4util-1.0) >= %{xfceversion}
-BuildRequires:  pkgconfig(dbus-1) >= 1.1.0
-BuildRequires:  pkgconfig(dbus-glib-1) >= 0.84
+BuildRequires:  pkgconfig(libxfce4util-1.0) >= 4.21.0
 BuildRequires:  gettext
-BuildRequires:  intltool
-BuildRequires:  gcc-c++
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  vala
 BuildRequires:  systemd-rpm-macros
@@ -37,8 +30,6 @@ beneath the channel nodes are called "properties."
 Summary:        Development tools for xfconf
 Requires:       %{name} = %{version}-%{release}
 Requires:       pkgconfig
-Requires:       dbus-devel
-Requires:       dbus-glib-devel
 Requires:       glib2-devel
 Obsoletes:      libxfce4mcs-devel < 4.4.3-3
 Obsoletes:      xfce-mcs-manager-devel < 4.4.3-3
@@ -51,24 +42,11 @@ to compile applications for xfconf.
 %setup -q
 
 %build
-%configure --disable-static --with-perl-options=INSTALLDIRS="vendor"
-sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
-sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-export LD_LIBRARY_PATH="`pwd`/xfconf/.libs"
-
-%make_build
+%meson -Dtests=false -Dgtk-doc=false
+%meson_build
 
 %install
-%make_install
-
-# fix permissions for installed libraries
-chmod 755 %{buildroot}/%{_libdir}/*.so
-
-# remove .packlist files. 
-find %{buildroot} -type f -name .packlist -exec rm -f {} \;
-
-# get rid of .la files
-find %{buildroot} -type f -name *.la -exec rm -f {} \;
+%meson_install
 
 %find_lang %{name}
 
@@ -87,7 +65,6 @@ find %{buildroot} -type f -name *.la -exec rm -f {} \;
 %{_userunitdir}/xfconfd.service
 
 %files devel
-%doc %{_datadir}/gtk-doc
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/xfce4/xfconf-0
