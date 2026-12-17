@@ -95,7 +95,7 @@ submit_tier() {
     echo "[BUILD] ${pkg} -> ${COPR_PROJECT} (${CHROOTS_CSV})"
     [[ "$DRY_RUN" -eq 1 ]] && continue
     local out bid
-    out="$(copr-cli buildscm "$COPR_PROJECT" --clone-url "$GITHUB_REPO" --subdir "$pkg" --spec "${pkg}.spec" "${CHROOT_ARGS[@]}" --nowait 2>&1)" || { echo "[ERROR] $out" >&2; exit 1; }
+    out="$(copr-cli buildscm --method make_srpm "$COPR_PROJECT" --clone-url "$GITHUB_REPO" --subdir "$pkg" --spec "${pkg}.spec" "${CHROOT_ARGS[@]}" --nowait 2>&1)" || { echo "[ERROR] $out" >&2; exit 1; }
     echo "        $out"
     bid="$(echo "$out" | grep -oE 'Created builds: [0-9]+' | awk '{print $3}' || true)"
     [[ -n "$bid" ]] && build_ids+=("$bid")
