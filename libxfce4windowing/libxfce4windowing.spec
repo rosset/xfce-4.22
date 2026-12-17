@@ -1,5 +1,5 @@
 #global prerel pre1
-%global xfceversion 4.20
+%global xfceversion 4.22pre
 
 # Disable X11 for RHEL 10+
 %bcond x11 %[%{undefined rhel} || 0%{?rhel} < 10]
@@ -12,7 +12,7 @@
 %global api_majorver 0
 
 Name:           libxfce4windowing
-Version:        4.20.7
+Version:        4.21.0
 Release:        1%{?dist}
 Summary:        Windowing concept abstraction library for X11 and Wayland
 

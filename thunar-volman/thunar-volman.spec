@@ -1,10 +1,9 @@
 # review at https://bugzilla.redhat.com/show_bug.cgi?id=229930
-%global xfceversion 4.20
-%global _hardened_build 1
+%global xfceversion 4.22pre1
 %global debug_package %{nil}
 
 Name:           thunar-volman
-Version:        4.20.0
+Version:        4.21.0
 Release:        %autorelease
 Summary:        Automatic management of removable drives and media for Thunar
 # Automatically converted from old format: GPLv2+ - review is highly recommended.

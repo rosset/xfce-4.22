@@ -1,11 +1,9 @@
-# Review at https://bugzilla.redhat.com/show_bug.cgi?id=554599
-
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 %global namespc Libxfce4ui
 
 Name:           libxfce4ui
-Version:        4.20.2
+Version:        4.21.11
 Release:        %autorelease
 Summary:        Commonly used Xfce widgets
 

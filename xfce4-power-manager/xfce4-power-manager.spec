@@ -1,7 +1,7 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           xfce4-power-manager
-Version:        4.20.1
+Version:        4.21.2
 Release:        %autorelease
 Summary:        Power management for the Xfce desktop environment
 

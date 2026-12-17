@@ -1,7 +1,7 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           xfce4-settings
-Version:        4.20.5
+Version:        4.21.4
 Release:        %autorelease
 Summary:        Settings Manager for Xfce
 

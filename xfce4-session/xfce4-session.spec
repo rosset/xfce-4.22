@@ -1,9 +1,9 @@
 # VCS   https://gitlab.xfce.org/xfce/xfce4-session.git
 
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           xfce4-session
-Version:        4.20.4
+Version:        4.21.3
 Release:        %autorelease
 Summary:        Xfce session manager
 

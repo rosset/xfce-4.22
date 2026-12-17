@@ -1,10 +1,10 @@
 # Review at https://bugzilla.redhat.com/show_bug.cgi?id=549593
 # VCS https://gitlab.xfce.org/xfce/tumbler.git
 
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           tumbler
-Version:        4.20.2
+Version:        4.21.2
 Release:        %autorelease
 Summary:        D-Bus service for applications to request thumbnails
 

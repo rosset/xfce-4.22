@@ -1,4 +1,4 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 %global forgeurl https://gitlab.xfce.org/xfce/xfce4-panel
 
 %global namespc Libxfce4panel
@@ -11,7 +11,7 @@
 %global _with_vala 0
 
 Name:           xfce4-panel
-Version:        4.20.8
+Version:        4.21.4
 %forgemeta
 Release:        %autorelease
 Summary:        Next generation panel for Xfce

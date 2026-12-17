@@ -1,9 +1,9 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 %global namespc Libxfce4util
 
 Name:           libxfce4util
-Version:        4.20.1
+Version:        4.21.2
 Release:        %autorelease
 Summary:        Utility library for the Xfce4 desktop environment
 

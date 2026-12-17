@@ -1,7 +1,7 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           xfconf
-Version:        4.20.0
+Version:        4.21.3
 Release:        %autorelease
 Summary:        Hierarchical configuration system for Xfce
 

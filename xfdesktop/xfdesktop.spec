@@ -1,7 +1,7 @@
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           xfdesktop
-Version:        4.20.2
+Version:        4.21.2
 Release:        %autorelease
 Summary:        Desktop manager for the Xfce Desktop Environment
 

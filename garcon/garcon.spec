@@ -1,11 +1,9 @@
-# Review at https://bugzilla.redhat.com/show_bug.cgi?id=554603
-
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 %global namespc Garcon
 
 Name:           garcon
-Version:        4.20.0
+Version:        4.21.1
 Release:        %autorelease
 Summary:        Implementation of the freedesktop.org menu specification
 

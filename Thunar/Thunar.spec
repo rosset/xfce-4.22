@@ -1,8 +1,8 @@
 %global _hardened_build 1
-%global xfceversion 4.20
+%global xfceversion 4.22pre1
 
 Name:           Thunar
-Version:        4.20.10
+Version:        4.1.9
 Release:        %autorelease
 Summary:        Thunar File Manager
 
