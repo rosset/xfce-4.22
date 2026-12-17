@@ -9,15 +9,15 @@ Summary:        Xfce developer tools
 License:        GPL-2.0-or-later
 URL:            https://docs.xfce.org/xfce/xfce4-dev-tools/start
 #VCS git:https://gitlab.xfce.org/xfce/xfce4-dev-tools.git
-Source0:        http://archive.xfce.org/xfce/%{xfceversion}/src/%{name}-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/xfce/%{xfceversion}/src/%{name}-%{version}.tar.xz
 
+BuildRequires:  gcc
 BuildRequires:  gettext-devel
-BuildRequires:  libtool
-BuildRequires:  intltool
-BuildRequires:  make
 BuildRequires:  glib2-devel
+BuildRequires:  intltool
 BuildRequires:  libxslt-devel
 BuildRequires:  meson
+
 Requires:       autoconf
 Requires:       automake
 Requires:       gawk
@@ -34,12 +34,11 @@ that want to build Xfce from Git.
 %autosetup
 
 %build
-%configure
-%make_build
+%meson
+%meson_build
 
 %install
-%make_install
-
+%meson_install
 
 %files
 %license COPYING
@@ -54,7 +53,7 @@ that want to build Xfce from Git.
 %{_bindir}/xdt-csource
 %{_bindir}/xdt-gen-visibility
 %{_datadir}/aclocal/*
-%{_mandir}/man1/xdt-csource.1.gz
+%{_mandir}/man1/xdt-csource.1*
 
 %changelog
 %autochangelog
