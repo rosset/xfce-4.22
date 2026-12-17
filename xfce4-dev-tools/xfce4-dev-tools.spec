@@ -43,7 +43,7 @@ that want to build Xfce from Git.
 
 %files
 %license COPYING
-%doc AUTHORS ChangeLog HACKING NEWS
+%doc AUTHORS HACKING NEWS
 %{_bindir}/xfce-build
 %{_bindir}/xfce-do-release
 %{_bindir}/xfce-get-release-notes
@@ -53,6 +53,7 @@ that want to build Xfce from Git.
 %{_bindir}/xdt-check-abi
 %{_bindir}/xdt-csource
 %{_bindir}/xdt-gen-visibility
+%{_libdir}/cppcheck/cfg/xfce.cfg
 %{_datadir}/aclocal/*
 %{_mandir}/man1/xdt-csource.1*
 
