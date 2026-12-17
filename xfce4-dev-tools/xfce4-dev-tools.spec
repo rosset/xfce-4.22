@@ -15,17 +15,15 @@ BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
 BuildRequires:  gettext-devel
 BuildRequires:  glib2-devel
-BuildRequires:  intltool
 BuildRequires:  libxslt-devel
+BuildRequires:  make
 BuildRequires:  meson
 
-Requires:       autoconf
-Requires:       automake
 Requires:       gawk
 Requires:       git
 Requires:       glib2-devel
 Requires:       grep
-Requires:       intltool
+Requires:       python3
 
 %description
 This package contains common tools required by Xfce developers and people
