@@ -1,5 +1,3 @@
-# Review: https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=173658
-
 %global _hardened_build 1
 %global minorversion 1.3
 %global xfceversion 4.18
@@ -9,11 +7,9 @@ Version:        1.3.0
 Release:        %autorelease
 Summary:        CPU monitor for the Xfce panel
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://goodies.xfce.org/projects/panel-plugins/%{name}
-#VCS: git:git://git.xfce.org/panel-plugins/xfce4-cpugraph-plugin
-Source0:        http://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
+URL:            https://goodies.xfce.org/projects/panel-plugins/%{name}
+Source0:        https://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  make
 BuildRequires:  gcc-c++
