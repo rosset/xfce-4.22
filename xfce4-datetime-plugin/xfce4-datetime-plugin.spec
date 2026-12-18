@@ -10,7 +10,7 @@ License:        GPL-2.0-or-later
 URL:            https://goodies.xfce.org/projects/panel-plugins/%{name}
 Source:         https://archive.xfce.org/src/archive/%{name}/%{minorversion}/%{name}-%{version}.tar.bz2
 
-BuildRequires: make
+BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
 BuildRequires:  xfce4-panel-devel >= %{xfceversion}
