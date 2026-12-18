@@ -9,22 +9,24 @@ License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://git.xfce.org/xfce/tumbler/
 Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
-BuildRequires:  freetype-devel
-BuildRequires:  gcc
-BuildRequires:  gdk-pixbuf2-devel
+BuildRequires:  freetype-devel >= 2.13.2
+BuildRequires:  gdk-pixbuf2-devel >= 2.42.10
 BuildRequires:  gettext
-BuildRequires:  glib2-devel >= 2.72.0
-BuildRequires:  gstreamer1-plugins-base-devel
-BuildRequires:  intltool
-BuildRequires:  libcurl-devel
+BuildRequires:  glib2-devel >= 2.80.0
+BuildRequires:  glib2-tools
+BuildRequires:  gstreamer1-devel
+BuildRequires:  gtk-doc
+BuildRequires:  libcurl-devel >= 8.5.0
 %{?fedora:BuildRequires: libgsf-devel}
-BuildRequires:  libjpeg-devel
+BuildRequires:  libjpeg-devel >= 2.1.5
 %{?fedora:BuildRequires: libopenraw-gnome-devel}
-BuildRequires:  libpng-devel
-BuildRequires:  libxfce4util-devel >= %{xfceversion}
-BuildRequires:  make
-BuildRequires:  poppler-glib-devel
+BuildRequires:  libpng-devel >= 1.6.43
+BuildRequires:  libxfce4util-devel >= 4.20.0
+BuildRequires:  meson
+BuildRequires:  ninja-build
+BuildRequires:  poppler-glib-devel >= 24.02.0
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  xdt
 
 
 %description
@@ -50,32 +52,21 @@ Summary:       Development files for %{name}
 Requires:      %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
-This package contains libraries and header files for developing applications 
+This package contains libraries and header files for developing applications
 that use %{name}.
 
 
 %prep
 %autosetup
 
+
 %build
-%configure --disable-static
+%meson -Dgtk-doc=true
+%meson_build
 
-# Omit unused direct shared library dependencies.
-sed --in-place --expression 's! -shared ! -Wl,--as-needed\0!g' libtool
-
-# Remove rpaths.
-sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
-sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-
-%make_build
 
 %install
-%make_install
-
-# fix permissions for installed libs
-chmod 755 %{buildroot}%{_libdir}/*.so
-
-find %{buildroot} -type f -name "*.la" -delete
+%meson_install
 
 # rename hye (three letter code) to hy (two letter code) for Armenian
 if [ -d %{buildroot}%{_datadir}/locale/hye ]; then
@@ -88,7 +79,7 @@ fi
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %config(noreplace) %{_sysconfdir}/xdg/tumbler/
 %{_datadir}/dbus-1/services/org.xfce.Tumbler.*.service
 %{_libdir}/libtumbler-*.so.*

@@ -1,22 +1,20 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           xfce4-power-manager
 Version:        4.21.2
 Release:        %autorelease
 Summary:        Power management for the Xfce desktop environment
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://goodies.xfce.org/projects/applications/%{name}
-#VCS: git:git://git.xfce.org/xfce/xfce4-power-manager
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+URL:            https://goodies.xfce.org/projects/applications/%{name}
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 Source1:        %{name}.xml
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  libappstream-glib
-BuildRequires:  make
+BuildRequires:  meson
 BuildRequires:  pkgconfig(gdk-wayland-3.0) >= 3.24.0
 BuildRequires:  pkgconfig(gdk-x11-3.0) >= 3.24.0
 BuildRequires:  pkgconfig(gio-2.0) >= 2.72.0
@@ -56,12 +54,12 @@ preferences.
 
 
 %build
-%configure
-%make_build
+%meson
+%meson_build
 
 
 %install
-%make_install
+%meson_install
 
 # Rename hye locale to hy as expected by Fedora
 if [ -d %{buildroot}%{_datadir}/locale/hye ]; then
