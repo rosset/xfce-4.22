@@ -1,0 +1,60 @@
+%global minorversion	2.10
+
+Name:		xfce4-whiskermenu-plugin
+Version:	2.10.1
+Release:	%autorelease
+Summary:	An alternate application launcher for Xfce
+License:	GPL-2.0-or-later
+URL:		https://gottcode.org/xfce4-whiskermenu-plugin/
+Source0:	https://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
+ExcludeArch:	%{ix86}
+
+BuildRequires:	accountsservice-devel
+BuildRequires:	exo-devel
+BuildRequires:	garcon-devel
+BuildRequires:	gcc-c++
+BuildRequires:	gettext
+BuildRequires:	gtk-layer-shell-devel
+BuildRequires:	libxfce4ui-devel
+BuildRequires:	libxfce4util-devel
+BuildRequires:	meson
+BuildRequires:	xfce4-panel-devel
+BuildRequires:	xfconf-devel
+
+Requires:	xfce4-panel
+
+%description
+Alternate application launcher for Xfce. When you open it you are shown 
+a list of applications you have marked as favorites. You can browse through
+all of your installed applications by clicking on the category buttons on the
+side. Top level categories make browsing fast, and simple to switch between. 
+Additionally, Whisker Menu keeps a list of the last ten applications 
+that you have launched from it.
+
+%prep
+%autosetup
+
+%build
+%meson
+%meson_build
+
+%install
+%meson_install
+%find_lang %{name}
+
+%check
+# Upstream does not provide a test suite.
+
+%files -f %{name}.lang
+%license COPYING
+%doc README NEWS
+%{_bindir}/xfce4-popup-whiskermenu
+%{_libdir}/xfce4/panel/plugins/libwhiskermenu.so
+# Type=X-XFCE-PanelPlugin is a valid extension of freedesktop.org specs, but 
+# desktop-file-utils refuse to install or verify these files
+%{_datadir}/xfce4/panel/plugins/whiskermenu.desktop
+%{_datadir}/icons/hicolor/*/apps/org.xfce.panel.whiskermenu.*g
+%{_mandir}/man1/xfce4-popup-whiskermenu.1*
+
+%changelog
+%autochangelog
