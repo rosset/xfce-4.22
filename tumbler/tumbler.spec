@@ -1,7 +1,4 @@
-# Review at https://bugzilla.redhat.com/show_bug.cgi?id=549593
-# VCS https://gitlab.xfce.org/xfce/tumbler.git
-
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           tumbler
 Version:        4.21.2
@@ -9,8 +6,8 @@ Release:        %autorelease
 Summary:        D-Bus service for applications to request thumbnails
 
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
-URL:            http://git.xfce.org/xfce/tumbler/
-Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+URL:            https://git.xfce.org/xfce/tumbler/
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  freetype-devel
 BuildRequires:  gcc
@@ -58,7 +55,7 @@ that use %{name}.
 
 
 %prep
-%setup -q
+%autosetup
 
 %build
 %configure --disable-static
