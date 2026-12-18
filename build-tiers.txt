@@ -18,6 +18,7 @@ xfdesktop
 xfce4-settings
 xfce4-session
 xfce4-appfinder
+xfdashboard
 
 # Tier 3 (apps & daemons)
 Thunar
