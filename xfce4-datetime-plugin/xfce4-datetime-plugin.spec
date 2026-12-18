@@ -10,6 +10,9 @@ License:        GPL-2.0-or-later
 URL:            https://goodies.xfce.org/projects/panel-plugins/%{name}
 Source:         https://archive.xfce.org/src/archive/%{name}/%{minorversion}/%{name}-%{version}.tar.bz2
 
+# libxfce4panel >= 4.18 guards xfce-panel-plugin.h; only libxfce4panel.h may be included
+Patch0:         xfce4-datetime-plugin-libxfce4panel-include.patch
+
 BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
@@ -24,7 +27,7 @@ left-click on it.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 
 %build
@@ -34,6 +37,11 @@ left-click on it.
 
 %install
 %make_install
+
+# Rename non-standard hye locale to hy
+if [ -d %{buildroot}%{_datadir}/locale/hye ]; then
+    mv %{buildroot}%{_datadir}/locale/hye %{buildroot}%{_datadir}/locale/hy
+fi
 
 # remove la file
 find %{buildroot} -name '*.la' -exec rm -f {} ';'
