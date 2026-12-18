@@ -1,13 +1,15 @@
 %global xfceversion 4.21
 
 Name:           xfwl4
-Version:        4.21.2
+Version:        4.21.3
 Release:        %autorelease
 Summary:        Wayland compositor for Xfce
 
 License:        GPL-2.0-or-later
 URL:            https://gitlab.xfce.org/xfce/xfwl4
 Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
+# Vendored cargo dependencies (sealed chroot has no network access)
+Source1:        %{name}-%{version}-cargo-vendor.tar.xz
 
 # Xfce 4.22 Wayland compositor requires newer pixman than EL10 ships (0.43.4)
 BuildRequires:  meson >= 0.61.0
@@ -15,6 +17,7 @@ BuildRequires:  ninja-build
 BuildRequires:  cmake
 BuildRequires:  libxfce4ui-devel
 BuildRequires:  pkgconfig(libdisplay-info)
+BuildRequires:  pkgconfig(libseat)
 BuildRequires:  cargo
 BuildRequires:  rust
 BuildRequires:  gcc
@@ -38,6 +41,9 @@ environment, designed to work alongside Xfwm4 (X11).
 
 %prep
 %autosetup -p1
+# Install vendored cargo sources so the build works offline
+mkdir -p .cargo
+tar xf %{SOURCE1} --strip-components=0 -C .
 
 %build
 %meson
@@ -47,7 +53,7 @@ environment, designed to work alongside Xfwm4 (X11).
 %meson_install
 
 %files
-%license COPYING
+%license LICENSE
 %doc README.md NEWS
 %{_bindir}/xfwl4
 %{_datadir}/wayland-sessions/xfwl4*.desktop

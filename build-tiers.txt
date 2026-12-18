@@ -17,7 +17,6 @@ xfwm4
 xfdesktop
 xfce4-settings
 xfce4-session
-xfce4-appfinder
 xfdashboard
 
 # Tier 3 (apps & daemons)
@@ -32,3 +31,32 @@ xfce4-notifyd
 xfce4-screenshooter
 orage
 xfwl4
+
+# Tier 4
+gigolo
+mousepad
+parole
+ristretto
+thunar-archive-plugin
+thunar-media-tags-plugin
+thunar-vcs-plugin
+xfburn
+xfce4-battery-plugin
+xfce4-clipman-plugin
+xfce4-cpufreq-plugin
+xfce4-cpugraph-plugin
+xfce4-datetime-plugin
+xfce4-dict
+xfce4-diskperf-plugin
+xfce4-embed-plugin
+xfce4-eyes-plugin
+xfce4-fsguard-plugin
+xfce4-pulseaudio-plugin
+xfce4-places-plugin
+xfce4-notes-plugin
+xfce4-netload-plugin
+xfce4-mpc-plugin
+xfce4-mount-plugin
+xfce4-mailwatch-plugin
+xfce4-hardware-monitor-plugin
+xfce4-genmon-plugin
