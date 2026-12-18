@@ -13,6 +13,9 @@ URL:            http://xfce.org/
 #VCS git:git://git.xfce.org/xfce/libxfce4ui
 Source0:        https://archive.xfce.org/xfce/4.22pre1/src/%{name}-%{version}.tar.xz
 
+# Relax libgtop requirement: 2.41.3 not available in the target release
+Patch1:         %{name}-%{version}-libgtop-version.patch
+
 
 BuildRequires:  gcc-c++
 BuildRequires:  libSM-devel
