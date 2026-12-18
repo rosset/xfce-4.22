@@ -1,33 +1,34 @@
-%global _hardened_build 1
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           Thunar
-Version:        4.1.9
+Version:        4.21.9
 Release:        %autorelease
 Summary:        Thunar File Manager
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
-URL:            http://thunar.xfce.org/
-#VCS git:git://git.xfce.org/xfce/thunar
-Source0:        http://archive.xfce.org/src/xfce/thunar/%{xfceversion}/thunar-%{version}.tar.bz2
+URL:            https://thunar.xfce.org/
+Source0:        https://archive.xfce.org/src/xfce/thunar/%{xfceversion}/thunar-%{version}.tar.xz
 
 Source1:        thunar-sendto-gnome-bluetooth.desktop
 Source2:        thunar-sendto-audacious-playlist.desktop
 Source3:        thunar-sendto-quodlibet-playlist.desktop
 Source4:        thunar-sendto-blueman.desktop
 
-Patch:          https://gitlab.xfce.org/xfce/thunar/-/merge_requests/620.patch
-
 BuildRequires:  gcc
-BuildRequires:  make
+BuildRequires:  meson
+BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(exo-2) >= %{xfceversion}
-BuildRequires:  pkgconfig(glib-2.0) >= 2.72.0
-BuildRequires:  pkgconfig(gudev-1.0) >= 145
-BuildRequires:  pkgconfig(libexif) >= 0.6.0
-BuildRequires:  pkgconfig(libpcre2-8) >= 10.0
-BuildRequires:  pkgconfig(libnotify) >= 0.4.0
-BuildRequires:  pkgconfig(libxfce4ui-2) >= %{xfceversion}
+BuildRequires:  pkgconfig(glib-2.0) >= 2.80.0
+BuildRequires:  pkgconfig(gudev-1.0) >= 238
+BuildRequires:  pkgconfig(gexiv2) >= 0.14.2
+BuildRequires:  pkgconfig(libpcre2-8) >= 10.42
+BuildRequires:  pkgconfig(libnotify) >= 0.8.3
+BuildRequires:  pkgconfig(libcanberra) >= 0.30
+BuildRequires:  pkgconfig(libxfce4ui-2) >= 4.21.8
+BuildRequires:  pkgconfig(libxfce4session-client-1) >= 4.21.2
 BuildRequires:  pkgconfig(libxfce4panel-2.0) >= %{xfceversion}
+BuildRequires:  pkgconfig(polkit-gobject-1) >= 124
+BuildRequires:  pkgconfig(vte-2.91) >= 0.76.0
 BuildRequires:  libSM-devel
 BuildRequires:  libICE-devel
 BuildRequires:  pkgconfig
@@ -35,6 +36,8 @@ BuildRequires:  gettext
 BuildRequires:  desktop-file-utils >= 0.7
 BuildRequires:  libappstream-glib
 BuildRequires:  gobject-introspection-devel
+BuildRequires:  gtk-doc
+BuildRequires:  xsltproc
 Requires:       shared-mime-info
 Requires:       dbus
 Requires:       gvfs
@@ -69,27 +72,16 @@ Thunarx GTK documentation files for the Thunar file manager.
 %prep
 %autosetup -n thunar-%{version} -p1
 
-# fix icon in thunar-sendto-email.desktop
-sed -i 's!internet-mail!mail-message-new!' \
-        plugins/thunar-sendto-email/thunar-sendto-email.desktop.in.in
-
 %build
-%configure --enable-dbus
-# Remove rpaths
-sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
-sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-export LD_LIBRARY_PATH="`pwd`/thunarx/.libs"
-%make_build
+%meson -Dgtk-doc=true -Dtests=true
+%meson_build
 
 
 %install
-%make_install
+%meson_install
 
 # fixes wrong library permissions
 chmod 755 %{buildroot}%{_libdir}/*.so
-
-make -C examples distclean
-rm -f examples/Makefile.am examples/tex-open-terminal/Makefile.am
 
 # 2 of the example files need to not be executable 
 # so they don't pull in dependencies. 
@@ -126,6 +118,7 @@ done
 
 
 %check
+%meson_test
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
@@ -134,7 +127,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 %files -f thunar.lang
 %license COPYING COPYING.LIB
-%doc ChangeLog NEWS AUTHORS HACKING THANKS
+%doc ChangeLog.gio-migration NEWS AUTHORS HACKING THANKS
 %doc docs/README.gtkrc
 # exclude docs that we have moved to the above
 %exclude %{_datadir}/doc/thunar/README.gtkrc
@@ -173,9 +166,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 %files docs
 %dir %{_datadir}/gtk-doc/html/thunarx
-%dir %{_datadir}/gtk-doc/html/thunar
 %{_datadir}/gtk-doc/html/thunarx/*
-%{_datadir}/gtk-doc/html/thunar/*
 
 %changelog
 %autochangelog
