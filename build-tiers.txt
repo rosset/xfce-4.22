@@ -8,7 +8,7 @@ libxfce4ui
 garcon
 exo
 libxfce4windowing
-xfce4-rs
+# xfce4-rs
 
 # Tier 2 (display manager & core desktop)
 # lightdm
@@ -29,7 +29,7 @@ xfce4-terminal
 xfce4-notifyd
 xfce4-screenshooter
 orage
-xfwl4
+# xfwl4
 
 # Tier 4
 gigolo
