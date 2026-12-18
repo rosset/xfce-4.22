@@ -1,4 +1,4 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 %global forgeurl https://gitlab.xfce.org/xfce/xfce4-panel
 
 %global namespc Libxfce4panel
@@ -8,18 +8,17 @@
 # https://bugzilla.xfce.org/show_bug.cgi?id=16426
 # It is safe to disable vapigen by now, since no package in Fedora requires the
 # vapi
-%global _with_vala 0
+%global _with_vala 1
 
 Name:           xfce4-panel
 Version:        4.21.4
-%forgemeta
 Release:        %autorelease
 Summary:        Next generation panel for Xfce
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
-URL:            http://www.xfce.org/
+URL:            https://www.xfce.org/
 #VCS git:git://git.xfce.org/xfce/xfce4-panel
-Source0:        %{forgesource}
+Source:         https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 # clock icon taken from system-config-date, license is GPLv2+
 Source1:        xfce4-clock.png
@@ -41,6 +40,7 @@ BuildRequires:  libxml2-devel >= 2.4.0
 BuildRequires:  meson
 BuildRequires:  startup-notification-devel
 BuildRequires:  xfce4-dev-tools
+BuildRequires:  xfce4-session-devel >= 4.20.0
 BuildRequires:  xfconf-devel >= %{xfceversion}
 
 %if 0%{?fedora}
@@ -117,7 +117,7 @@ install -pm 0644 %{SOURCE2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %config(noreplace) %{_sysconfdir}/xdg/xfce4/panel/default.xml
 %{_bindir}/xfce4-panel
 %{_bindir}/xfce4-popup-applicationsmenu
@@ -129,6 +129,7 @@ install -pm 0644 %{SOURCE2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
 %{_datadir}/icons/hicolor/*/*/*
 %{_datadir}/xfce4/panel/
 %{_datadir}/applications/*.desktop
+%{_datadir}/xfce4/applications/xfce4-panel.desktop
 %if %{_with_vala}
 %{_datadir}/vala/vapi/libxfce4panel-2.0.deps
 %{_datadir}/vala/vapi/libxfce4panel-2.0.vapi
