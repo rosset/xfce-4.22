@@ -10,11 +10,11 @@ Summary:        Implementation of the freedesktop.org menu specification
 # while its documentation is licensed under the GFDL 1.1
 # Automatically converted from old format: LGPLv2+ and GFDL - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2+ AND LicenseRef-Callaway-GFDL
-URL:            http://xfce.org/
+URL:            https://xfce.org/
 #VCS git:git://git.xfce.org/xfce/garcon
-Source: https://archive.xfce.org/xfce/4.22pre1/src/garcon-4.21.1.tar.xz
-Source1:        Documentation.directory
-Patch0:         garcon-4.21-fedora-menus.patch
+Source:         https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
+Source:         Documentation.directory
+Patch:          garcon-4.21-fedora-menus.patch
 
 BuildRequires:  meson
 BuildRequires:  ninja-build
@@ -25,6 +25,7 @@ BuildRequires:  pkgconfig(gtk+-3.0) >= 3.24.41
 BuildRequires:  gtk-doc
 BuildRequires:  gettext
 BuildRequires:  gobject-introspection-devel
+BuildRequires:  redhat-menus
 
 %description
 Garcon is an implementation of the freedesktop.org menu specification replacing
@@ -44,7 +45,6 @@ developing applications that use %{name}.
 
 %prep
 %autosetup -p1
-%patch -P 0 -p1 -b.fedora-menus
 
 
 %build
@@ -61,11 +61,18 @@ developing applications that use %{name}.
 install -pm 644 %{SOURCE1} %{buildroot}%{_datadir}/desktop-directories
 
 %check
+# test-menu-parser and test-menu-spec resolve menus/xfce-applications.menu
+# via garcon_config_lookup(), which checks g_get_user_config_dir()
+# ($HOME/.config) first. The menu is only installed to the buildroot in
+# %install (after %check), so stage it into the build user's config dir.
+# redhat-menus provides /etc/xdg/menus/applications.menu for the parser test.
+mkdir -p $HOME/.config/menus
+cp data/xfce/xfce-applications.menu $HOME/.config/menus/
 %meson_test
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %config(noreplace) %{_sysconfdir}/xdg/menus/xfce-applications.menu
 %{_libdir}/*.so.*
 %{_libdir}/girepository-1.0/%{namespc}*
