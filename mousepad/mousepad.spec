@@ -17,6 +17,7 @@ BuildRequires:  gettext
 BuildRequires:  glib2-devel
 BuildRequires:  gspell-devel
 BuildRequires:  gtksourceview4-devel
+BuildRequires:  libappstream-glib
 BuildRequires:  meson
 BuildRequires:  gcc
 BuildRequires:  polkit-devel
