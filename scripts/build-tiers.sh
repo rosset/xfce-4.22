@@ -53,22 +53,19 @@ command -v copr-cli >/dev/null 2>&1 || { echo "ERROR: copr-cli not found" >&2; e
 get_copr_state() {
   local pkg="$1"
   local ch="$2"
-  copr-cli get-package "$COPR_PROJECT" --name "$pkg" --with-latest-chroot-build 2>/dev/null \
-    | python3 -c "
+  copr-cli monitor "$COPR_PROJECT" 2>/dev/null     | python3 -c "
 import json, sys
-ch = sys.argv[1]
+pkg, ch = sys.argv[1], sys.argv[2]
 try:
     d = json.load(sys.stdin)
-    builds = d.get('builds', {}).get('latest', {})
-    if isinstance(builds, dict) and ch in builds:
-        print(builds[ch].get('state', 'none'))
-    elif isinstance(builds, dict) and 'state' in builds:
-        print(builds['state'])
-    else:
-        print('none')
+    for item in d:
+        if item.get('name') == pkg and item.get('chroot') == ch:
+            print(item.get('state', 'none'))
+            sys.exit(0)
+    print('none')
 except Exception:
     print('none')
-" "$ch" 2>/dev/null || echo "none"
+" "$pkg" "$ch" 2>/dev/null || echo "none"
 }
 
 submit_tier() {
