@@ -18,6 +18,7 @@ BuildRequires:  glib2-devel
 BuildRequires:  gspell-devel
 BuildRequires:  gtksourceview4-devel
 BuildRequires:  meson
+BuildRequires:  gcc
 BuildRequires:  polkit-devel
 BuildRequires:  xfce4-dev-tools
 %if %{with xfce4kbd}
