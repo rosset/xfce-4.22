@@ -15,7 +15,7 @@ BuildRequires:  libgudev1-devel >= 238
 BuildRequires:  libnotify-devel >= 0.8.3
 BuildRequires:  libxfce4ui-devel >= 4.21.8
 BuildRequires:  libxfce4util-devel >= %{xfceversion}
-BuildRequires:  libxfconf-devel >= %{xfceversion}
+BuildRequires:  xfconf-devel >= %{xfceversion}
 BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  meson
