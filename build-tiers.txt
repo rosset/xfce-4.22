@@ -8,10 +8,11 @@ libxfce4ui
 garcon
 exo
 libxfce4windowing
+xfce4-rs
 
 # Tier 2 (display manager & core desktop)
-lightdm
-lightdm-gtk
+# lightdm
+# lightdm-gtk
 xfce4-panel
 xfwm4
 xfdesktop
