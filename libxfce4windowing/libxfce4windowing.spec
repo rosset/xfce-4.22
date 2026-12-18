@@ -1,5 +1,5 @@
 #global prerel pre1
-%global xfceversion 4.22pre
+%global xfceversion 4.21
 
 # Disable X11 for RHEL 10+
 %bcond x11 %[%{undefined rhel} || 0%{?rhel} < 10]
@@ -19,7 +19,7 @@ Summary:        Windowing concept abstraction library for X11 and Wayland
 License:        LGPL-2.1-or-later
 URL:            https://docs.xfce.org/xfce/libxfce4windowing/start
 #VCS:            git:https://gitlab.xfce.org/xfce/{name}.git
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  bzip2
 BuildRequires:  gcc
@@ -109,6 +109,9 @@ developing applications that use %{name}.
 %{_datadir}/vala/vapi/libxfce4windowing*
 
 %changelog
+* Fri Dec 18 2026 Filipe Rosset <rosset.filipe@gmail.com> - 4.21.0-1
+- Update to 4.21.0
+
 * Mon Aug 10 2026 Filipe Rosset <rosset.filipe@gmail.com> - 4.20.7-1
 - Update to 4.20.7
 
