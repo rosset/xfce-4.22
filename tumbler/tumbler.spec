@@ -26,6 +26,7 @@ BuildRequires:  ninja-build
 BuildRequires:  poppler-glib-devel >= 24.02.0
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  xfce4-dev-tools
+BuildRequires:  gcc ffmpegthumbnailer-devel cmake libgepub-devel rust-gstreamer-tag-devel
 
 
 %description
@@ -99,6 +100,8 @@ fi
 %{_userunitdir}/tumblerd.service
 
 %files extras
+%{_libdir}/tumbler-1/plugins/tumbler-ffmpeg-thumbnailer.so
+%{_libdir}/tumbler-1/plugins/tumbler-gepub-thumbnailer.so
 %{_libdir}/tumbler-1/plugins/tumbler-gst-thumbnailer.so
 %{?fedora:%{_libdir}/tumbler-1/plugins/tumbler-raw-thumbnailer.so}
 
