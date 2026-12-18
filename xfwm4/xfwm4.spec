@@ -1,4 +1,4 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           xfwm4
 Version:        4.21.0
@@ -7,9 +7,9 @@ Summary:        Next generation window manager for Xfce
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://www.xfce.org/
+URL:            https://www.xfce.org/
 #VCS git:git://git.xfce.org/xfce/xfwm4
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  make
 BuildRequires:  gcc-c++

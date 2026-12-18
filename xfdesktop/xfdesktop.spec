@@ -1,4 +1,4 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           xfdesktop
 Version:        4.21.2
@@ -7,8 +7,8 @@ Summary:        Desktop manager for the Xfce Desktop Environment
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://www.xfce.org/
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+URL:            https://www.xfce.org/
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  make
 BuildRequires:  gcc-c++
