@@ -1,15 +1,13 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           xfce4-settings
 Version:        4.21.4
 Release:        %autorelease
 Summary:        Settings Manager for Xfce
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://www.xfce.org/
-#VCS git:git://git.xfce.org/xfce/xfce4-settings
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+URL:            https://www.xfce.org/
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 # Use Fedora theme and font settings
 Patch10:        xfce4-settings-%{xfceversion}-fedora.patch
 
@@ -27,16 +25,18 @@ BuildRequires:  libnotify-devel
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
 BuildRequires:  libxfce4util-devel >= %{xfceversion}
 BuildRequires:  libxklavier-devel
+BuildRequires:  meson
+BuildRequires:  ninja-build
 BuildRequires:  make
+BuildRequires:  cmake
+BuildRequires:  wlr-protocols-devel
+BuildRequires:  xfce4-session-devel >= %{xfceversion}
 BuildRequires:  xfconf-devel >= %{xfceversion}
 %ifnarch s390 s390x
 BuildRequires:  xorg-x11-drv-libinput-devel
 %endif
 
 Requires:       xfconf
-%if 0%{?rhel} <= 7
-Requires:       gnome-icon-theme
-%endif
 
 %description
 This package includes the settings manager applications for the Xfce desktop. 
@@ -45,29 +45,17 @@ This package includes the settings manager applications for the Xfce desktop.
 %autosetup -p0
 
 %build
-%configure --enable-sound-settings --enable-xorg-libinput
-%make_build
+%meson -Dsound-settings=true -Dxorg-libinput=enabled
+%meson_build
 
 %install
-%make_install
-
-# Remove invalid locale directory to silence rpmlint
-rm -rf %{buildroot}%{_datadir}/locale/hye
-
-for file in %{buildroot}%{_datadir}/applications/*.desktop ; do
-    desktop-file-install \
-        --add-category="X-XFCE" \
-        --remove-category="XFCE" \
-        --delete-original \
-        --dir=%{buildroot}%{_datadir}/applications \
-        $file
-done
+%meson_install
 
 %find_lang %{name}
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %config(noreplace) %{_sysconfdir}/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
 %config(noreplace) %{_sysconfdir}/xdg/autostart/xfsettingsd.desktop
 %config(noreplace) %{_sysconfdir}/xdg/menus/xfce-settings-manager.menu
