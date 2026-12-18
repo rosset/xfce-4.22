@@ -2,7 +2,7 @@
 set -euo pipefail
 
 COPR_PROJECT="${COPR_PROJECT:-filiperosset/xfce-4.22}"
-CHROOTS_CSV="${CHROOT:-epel-10-x86_64,epel-10-aarch64,fedora-45-x86_64,fedora-45-aarch64,fedora-rawhide-x86_64,fedora-rawhide-aarch64}"
+CHROOTS_CSV="${CHROOT:-fedora-45-x86_64,fedora-45-aarch64,fedora-rawhide-x86_64,fedora-rawhide-aarch64}"
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TIERS_FILE="${WORKDIR}/build-tiers.txt"
 GITHUB_REPO="${GITHUB_REPO:-https://github.com/rosset/xfce-4.22.git}"
