@@ -1,5 +1,3 @@
-# Review: https://bugzilla.redhat.com/show_bug.cgi?id=473679
-
 %global majorversion 0.8
 
 Name:           xfburn
@@ -9,12 +7,12 @@ Summary:        Simple CD burning tool for Xfce
 
 License:        GPL-2.0-or-later
 URL:            https://docs.xfce.org/apps/xfburn/start
-#VCS: git:https://gitlab.xfce.org/apps/xfburn.git
 Source0:        https://archive.xfce.org/src/apps/%{name}/%{majorversion}/%{name}-%{version}.tar.bz2
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-style-xsl
 BuildRequires:  exo-devel >= 4.18.0
+BuildRequires:  xsltproc
 BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  glib2-devel
