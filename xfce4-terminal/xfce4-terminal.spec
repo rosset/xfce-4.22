@@ -20,6 +20,7 @@ BuildRequires:  glib2-devel >= 2.26.0
 BuildRequires:  gtk-layer-shell-devel
 BuildRequires:  libutempter-devel
 BuildRequires:  docbook-style-xsl
+BuildRequires:  xsltproc
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
