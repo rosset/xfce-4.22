@@ -9,6 +9,7 @@ License:        GPL-2.0-or-later
 URL:            https://goodies.xfce.org/projects/thunar-plugins/%{name}
 Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
+BuildRequires:  gcc
 BuildRequires:  glib2-devel >= 2.80.0
 BuildRequires:  gtk3-devel >= 3.24.41
 BuildRequires:  libgudev1-devel >= 238
@@ -41,6 +42,9 @@ and import the new pictures from the camera into your photo collection.
 
 %install
 %meson_install
+
+# rpmlint rejects the obsolete 'hye' locale code; upstream po/ still ships hye.po
+rm -rf %{buildroot}%{_localedir}/hye
 
 %find_lang %{name}
 
