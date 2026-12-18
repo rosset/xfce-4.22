@@ -24,6 +24,11 @@ xfdashboard
 Thunar
 thunar-volman
 tumbler
+xfdashboard
 xfce4-power-manager
 xfce4-terminal
 xfce4-notifyd
+
+xfce4-screenshooter
+orage
+xfwl4
