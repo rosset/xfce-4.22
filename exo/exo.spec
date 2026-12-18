@@ -1,4 +1,4 @@
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 
 Name:           exo
 Version:        4.21.1
@@ -9,9 +9,8 @@ Summary:        Application library for the Xfce desktop environment
 # everything else is LGPLv2+
 # Automatically converted from old format: LGPLv2+ and GPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2+ AND GPL-2.0-or-later
-URL:            http://xfce.org/
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
-
+URL:            https://xfce.org/
+Source:         https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
 BuildRequires:  gcc-c++
 BuildRequires:  gtk-doc
 BuildRequires:  gettext
@@ -39,7 +38,7 @@ Requires:       pkgconfig
 Development tools and static libraries and header files for the exo library.
 
 %prep
-%setup -q
+%autosetup
 
 %build
 %configure --enable-gtk-doc --disable-static
