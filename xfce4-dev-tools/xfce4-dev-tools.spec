@@ -9,7 +9,7 @@ Summary:        Xfce developer tools
 License:        GPL-2.0-or-later
 URL:            https://docs.xfce.org/xfce/xfce4-dev-tools/start
 #VCS git:https://gitlab.xfce.org/xfce/xfce4-dev-tools.git
-Source:         https://archive.xfce.org/src/xfce/%{xfceversion}/src/%{name}-%{version}.tar.xz
+Source:         https://archive.xfce.org/src/xfce/%{name}/%{version}/%{name}-%{version}.tar.xz
 
 BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
