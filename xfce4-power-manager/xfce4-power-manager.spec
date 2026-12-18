@@ -29,6 +29,8 @@ BuildRequires:  pkgconfig(libxfconf-0) >= %{xfceversion}
 BuildRequires:  pkgconfig(libxfce4panel-2.0) >= %{xfceversion}
 BuildRequires:  pkgconfig(libxfce4ui-2) >= %{xfceversion}
 BuildRequires:  pkgconfig(libxfce4util-1.0) >= %{xfceversion}
+BuildRequires:  libxfce4windowing-devel >= 4.20.6
+BuildRequires:  pkgconfig(libxfce4session-client-1) >= 4.21.2
 BuildRequires:  pkgconfig(polkit-gobject-1) >= 0.102
 BuildRequires:  pkgconfig(upower-glib) >= 0.99.10
 BuildRequires:  pkgconfig(wayland-client) >= 1.20
@@ -37,6 +39,8 @@ BuildRequires:  pkgconfig(wayland-scanner) >= 1.20
 BuildRequires:  pkgconfig(x11) >= 1.6.7
 BuildRequires:  pkgconfig(xext) >= 1.0.0
 BuildRequires:  pkgconfig(xrandr) >= 1.5.0
+BuildRequires:  pkgconfig(wlr-protocols)
+BuildRequires:  cmake
 
 Requires:       xfce4-panel >= %{xfceversion}
 Requires:       polkit
@@ -77,20 +81,20 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-settings.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdata.xml
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.xfce.PowerManager.appdata.xml
 
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog NEWS
+%doc AUTHORS NEWS
 %config(noreplace) %{_sysconfdir}/xdg/xfce4/xfconf/xfce-perchannel-xml/%{name}.xml
 %{_bindir}/%{name}
 %{_bindir}/%{name}-settings
-%{_sbindir}/xfce4-pm-helper
-%{_metainfodir}/%{name}.appdata.xml
+%{_libexecdir}/xfce4-pm-helper
+%{_libexecdir}/xfpm-power-backlight-helper
+%{_metainfodir}/org.xfce.PowerManager.appdata.xml
 %{_libdir}/xfce4/panel/plugins/libxfce4powermanager.so
 %{_datadir}/xfce4/panel/plugins/power-manager-plugin.desktop
-%{_sbindir}/xfpm-power-backlight-helper
 %config(noreplace) %{_sysconfdir}/xdg/autostart/%{name}.desktop
 %{_datadir}/applications/%{name}-settings.desktop
 %{_datadir}/icons/hicolor/*/*/*.*

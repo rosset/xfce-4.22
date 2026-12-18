@@ -13,7 +13,6 @@ BuildRequires:  freetype-devel >= 2.13.2
 BuildRequires:  gdk-pixbuf2-devel >= 2.42.10
 BuildRequires:  gettext
 BuildRequires:  glib2-devel >= 2.80.0
-BuildRequires:  glib2-tools
 BuildRequires:  gstreamer1-devel
 BuildRequires:  gtk-doc
 BuildRequires:  libcurl-devel >= 8.5.0
@@ -26,7 +25,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  poppler-glib-devel >= 24.02.0
 BuildRequires:  systemd-rpm-macros
-BuildRequires:  xdt
+BuildRequires:  xfce4-dev-tools
 
 
 %description
