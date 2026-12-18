@@ -58,6 +58,7 @@ tar xf %{SOURCE1} --strip-components=0 -C .
 %{_bindir}/xfwl4
 %{_datadir}/wayland-sessions/xfwl4*.desktop
 %{_datadir}/icons/hicolor/scalable/apps/xfce4-xfwl4.svg
+%{_datadir}/xfce4/xfwl4/defaults
 %{_datadir}/locale/*/LC_MESSAGES/xfwl4.mo
 
 %changelog

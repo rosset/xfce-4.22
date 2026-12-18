@@ -12,15 +12,11 @@ License:        GPL-2.0-or-later
 URL:            https://gitlab.xfce.org/apps/mousepad
 Source:         https://archive.xfce.org/src/apps/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
 
-BuildRequires:  dbus-glib-devel
 BuildRequires:  desktop-file-utils
-BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  glib2-devel
 BuildRequires:  gspell-devel
 BuildRequires:  gtksourceview4-devel
-BuildRequires:  libappstream-glib
-BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  polkit-devel
 BuildRequires:  xfce4-dev-tools
@@ -93,13 +89,13 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %files -f %{name}.lang
 %doc AUTHORS NEWS
 %license COPYING
-%{_bindir}/mousepad 
+%{_bindir}/mousepad
 %{_metainfodir}/org.xfce.%{name}.appdata.xml
 %{_datadir}/applications/org.xfce.%{name}.desktop
 %{_datadir}/applications/org.xfce.%{name}-settings.desktop
 %{_datadir}/glib-2.0/schemas/org.xfce.%{name}.*.xml
 %{_datadir}/polkit-1/actions/org.xfce.mousepad.policy
-%{_datadir}/icons/hicolor/*/*/*.%{name}*
+%{_datadir}/icons/hicolor/*/*/*.%{name}.*
 %{_libdir}/%{name}/plugins
 
 %files -n libmousepad0
