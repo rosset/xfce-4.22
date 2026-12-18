@@ -1,50 +1,46 @@
-# review at https://bugzilla.redhat.com/show_bug.cgi?id=229930
-%global xfceversion 4.22pre1
+%global xfceversion 4.21
 %global debug_package %{nil}
 
 Name:           thunar-volman
 Version:        4.21.0
 Release:        %autorelease
 Summary:        Automatic management of removable drives and media for Thunar
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://goodies.xfce.org/projects/thunar-plugins/%{name}
-#VCS: git:git://git.xfce.org/xfce/thunar-volman
-Source0:        http://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+URL:            https://goodies.xfce.org/projects/thunar-plugins/%{name}
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
-BuildRequires:  make
-BuildRequires:  gcc-c++
-BuildRequires:  exo-devel >= 0.6.0
-BuildRequires:  xfconf >= %{xfceversion}
-BuildRequires:  libxfce4ui-devel >= %{xfceversion}
-BuildRequires:  libgudev1-devel >= 145
-BuildRequires:  libnotify-devel >= 0.4.0
+BuildRequires:  glib2-devel >= 2.80.0
+BuildRequires:  gtk3-devel >= 3.24.41
+BuildRequires:  libgudev1-devel >= 238
+BuildRequires:  libnotify-devel >= 0.8.3
+BuildRequires:  libxfce4ui-devel >= 4.21.8
+BuildRequires:  libxfce4util-devel >= %{xfceversion}
+BuildRequires:  libxfconf-devel >= %{xfceversion}
 BuildRequires:  gettext
-BuildRequires:  intltool
 BuildRequires:  desktop-file-utils
+BuildRequires:  meson
+BuildRequires:  ninja-build
 Requires:       Thunar >= %{xfceversion}
 
 %description
-The Thunar Volume Manager is an extension for the Thunar file manager, which 
-enables automatic management of removable drives and media. For example, if 
-thunar-volman is installed and configured properly, and you plug in your 
-digital camera, it will automatically launch your preferred photo application 
+The Thunar Volume Manager is an extension for the Thunar file manager, which
+enables automatic management of removable drives and media. For example, if
+thunar-volman is installed and configured properly, and you plug in your
+digital camera, it will automatically launch your preferred photo application
 and import the new pictures from the camera into your photo collection.
 
 
 %prep
-%setup
-
-sed -i 's/XFCE;//' thunar-volman-settings/thunar-volman-settings.desktop.in.in
+%autosetup
 
 
 %build
-%configure
-%make_build
+%meson
+%meson_build
 
 
 %install
-%make_install
+%meson_install
 
 %find_lang %{name}
 
@@ -59,7 +55,7 @@ desktop-file-install \
 
 
 %files -f %{name}.lang
-%doc AUTHORS ChangeLog NEWS THANKS
+%doc AUTHORS NEWS README.md THANKS
 %license COPYING
 %{_bindir}/thunar-volman
 %{_bindir}/thunar-volman-settings
