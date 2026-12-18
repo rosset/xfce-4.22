@@ -16,10 +16,6 @@ Source: https://archive.xfce.org/xfce/4.22pre1/src/garcon-4.21.1.tar.xz
 Source1:        Documentation.directory
 Patch0:         garcon-4.21-fedora-menus.patch
 
-# EPEL 10 ships libxfce4ui 4.20.2; upstream requires >= 4.21.0 only as a
-# version check (no 4.21-only API is used).
-# Patch1:         garcon-4.21.1-libxfce4ui-version.patch
-
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(glib-2.0) >= 2.80.0
@@ -49,7 +45,6 @@ developing applications that use %{name}.
 %prep
 %autosetup -p1
 %patch -P 0 -p1 -b.fedora-menus
-# %patch -P 1 -p1 -b.libxfce4ui-version
 
 
 %build
