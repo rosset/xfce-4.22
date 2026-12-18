@@ -15,8 +15,8 @@ mock -r fedora-rawhide-x86_64 \
 
 
 # Upload and build in Copr on Fedora 45 & Rawhide
-# copr-cli build filiperosset/xfce-4.22 \
-#  -r fedora-45-x86_64 -r fedora-45-aarch64 \
-#  -r fedora-rawhide-x86_64 -r fedora-rawhide-aarch64 \
-#  /tmp/xfce4-rs-0.3.0-1.*.src.rpm
+copr-cli build filiperosset/xfce-4.22 \
+  -r fedora-45-x86_64 -r fedora-45-aarch64 \
+  -r fedora-rawhide-x86_64 -r fedora-rawhide-aarch64 \
+  /tmp/xfce4-rs-0.3.0-1.*.src.rpm
 
