@@ -5,6 +5,6 @@
 *.rpm
 *.src.rpm
 build/
-results/
 .build/
 *.txt
+results*
