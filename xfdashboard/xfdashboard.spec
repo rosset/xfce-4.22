@@ -2,7 +2,7 @@
 %global libversion 0.10100.0
 
 Name:       xfdashboard
-Version:    1.89.1
+Version:    1.89.2
 Release:    %autorelease
 Summary:    GNOME shell like dashboard for Xfce
 
