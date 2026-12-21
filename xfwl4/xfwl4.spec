@@ -1,7 +1,7 @@
 %global xfceversion 4.21
 
 Name:           xfwl4
-Version:        4.21.3
+Version:        4.21.4
 Release:        %autorelease
 Summary:        Wayland compositor for Xfce
 

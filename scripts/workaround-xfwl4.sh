@@ -14,5 +14,5 @@ rpmbuild -bs \
 copr-cli build filiperosset/xfce-4.22 \
   -r fedora-45-x86_64 -r fedora-45-aarch64 \
   -r fedora-rawhide-x86_64 -r fedora-rawhide-aarch64 \
-  /tmp/xfwl4-4.21.3-*.src.rpm
+  /tmp/xfwl4-*.src.rpm
 
