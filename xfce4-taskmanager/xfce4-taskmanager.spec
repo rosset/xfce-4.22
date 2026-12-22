@@ -1,7 +1,7 @@
 %global majorversion 1.6
 
 Name:           xfce4-taskmanager
-Version:        1.6.0
+Version:        1.6.1
 Release:        %autorelease
 Summary:        Taskmanager for the Xfce desktop environment
 
