@@ -1,22 +1,19 @@
-# Review: https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=173660
-
-%global _hardened_build 1
 %global minorversion 2.8
-%global xfceversion 4.16
+%global xfceversion 4.20
 
 Name:           xfce4-diskperf-plugin
-Version:        2.8.0
+Version:        2.8.1
 Release:        %autorelease
 Summary:        Disk performance plugin for the Xfce panel
 
 # Automatically converted from old format: BSD - review is highly recommended.
-License:        LicenseRef-Callaway-BSD
-URL:            http://goodies.xfce.org/panel-plugins/{%name}
+License:        BSD-2-Clause
+URL:            https://goodies.xfce.org/projects/panel-plugins/xfce4-diskperf-plugin
 #VCS: git:git://git.xfce.org/panel-plugins/xfce4-diskperf-plugin
-Source0:        http://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
+Source0:        https://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  make
-BuildRequires:  gcc-c++
+BuildRequires:  gcc
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
 BuildRequires:  xfce4-panel-devel >= %{xfceversion}
 BuildRequires:  meson
@@ -36,6 +33,8 @@ second) based on data provided by the kernel.
 %install
 %meson_install
 
+# Upstream ships a bogus 'hye' locale (Transifex code; real Armenian is hy/hy_AM).
+rm -f %{buildroot}%{_datadir}/locale/hye/LC_MESSAGES/%{name}.mo
 
 %find_lang %{name}
 
@@ -48,4 +47,6 @@ second) based on data provided by the kernel.
 
 
 %changelog
-%autochangelog
+* Thu Dec 25 2025 Filip Rosset <filiperosset@fedoraproject.org> - 2.8.1-1
+- Update to 2.8.1
+
