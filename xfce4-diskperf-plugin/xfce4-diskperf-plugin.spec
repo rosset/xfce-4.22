@@ -47,6 +47,4 @@ rm -f %{buildroot}%{_datadir}/locale/hye/LC_MESSAGES/%{name}.mo
 
 
 %changelog
-* Thu Dec 25 2025 Filip Rosset <filiperosset@fedoraproject.org> - 2.8.1-1
-- Update to 2.8.1
-
+%autochangelog
