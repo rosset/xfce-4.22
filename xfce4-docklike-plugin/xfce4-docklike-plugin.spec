@@ -8,14 +8,13 @@ Summary:	A modern, minimalist taskbar for Xfce
 
 License:	GPL-2.0-or-later AND GPL-3.0-or-later AND FSFUL
 URL:		https://gitlab.xfce.org/panel-plugins/xfce4-docklike-plugin
-Source0:	https://gitlab.xfce.org/panel-plugins/xfce4-docklike-plugin/-/archive/xfce4-docklike-plugin-%{version}/xfce4-docklike-plugin-xfce4-docklike-plugin-%{version}.tar.bz2
+Source0:	https://archive.xfce.org/src/panel-plugins/xfce4-docklike-plugin/%{majorversion}/xfce4-docklike-plugin-%{version}.tar.xz
 
 BuildRequires:	desktop-file-utils
 BuildRequires:	gcc-c++
 BuildRequires:	gettext
 BuildRequires:	gtk3-devel
 BuildRequires:	libxfce4windowing-devel
-BuildRequires:	libwnck3-devel
 BuildRequires:	libxfce4ui-devel >= %{xfceversion}
 BuildRequires:	libX11-devel
 BuildRequires:	meson
@@ -29,10 +28,7 @@ an icon and can be pinned to act as a launcher when the application is not
 running. Commonly referred to as a dock.
 
 %prep
-%autosetup -n xfce4-docklike-plugin-xfce4-docklike-plugin-%{version}
-
-# remove empty files
-rm -f ChangeLog README
+%autosetup
 
 %build
 %meson
