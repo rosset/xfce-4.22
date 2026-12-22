@@ -1,7 +1,7 @@
 %global majorver 0.4
 
 Name:           xfmpc
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        A MPD client for the Xfce desktop environment
 
