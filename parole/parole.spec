@@ -5,7 +5,7 @@
 %global minorversion 4.20
 
 Name:           parole
-Version:        4.20.0
+Version:        4.20.1
 Release:        %autorelease
 Summary:        Media player for the Xfce desktop
 License:        GPL-2.0-or-later
@@ -74,7 +74,7 @@ desktop-file-install                                    \
   --dir=%{buildroot}%{_datadir}/applications            \
   %{buildroot}/%{_datadir}/applications/%{fullname}.desktop
 
-appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*.appdata.xml
+appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/%{fullname}.appdata.xml
 
 %check
 %meson_test
@@ -88,7 +88,7 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*.appdat
 %{_datadir}/applications/%{fullname}.desktop
 %{_datadir}/icons/hicolor/*/apps/*parole*
 %{_datadir}/%{name}/
-%{_datadir}/metainfo/%{name}.appdata.xml
+%{_datadir}/metainfo/%{fullname}.appdata.xml
 
 %files devel
 %doc %{_datadir}/gtk-doc/
