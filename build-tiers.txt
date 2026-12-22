@@ -32,6 +32,7 @@ orage
 # xfwl4
 
 # Tier 4
+catfish
 gigolo
 mousepad
 parole

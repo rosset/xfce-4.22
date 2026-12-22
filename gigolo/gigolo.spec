@@ -1,7 +1,9 @@
+# VCS   https://gitlab.xfce.org/apps/gigolo.git/
+
 %global minorversion 0.6
 
 Name:           gigolo
-Version:        0.6.0
+Version:        0.6.1
 Release:        %autorelease
 Summary:        GIO/GVFS management application
 
