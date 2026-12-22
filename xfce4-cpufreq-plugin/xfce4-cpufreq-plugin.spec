@@ -1,8 +1,7 @@
-%global _hardened_build 1
 %global minorversion 1.3
 
 Name:           xfce4-cpufreq-plugin
-Version:        1.3.0
+Version:        1.3.1
 Release:        %autorelease
 Summary:        CPU frequency scaling plugin for the Xfce4 panel 
 

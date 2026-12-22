@@ -1,18 +1,13 @@
-# Review: https://bugzilla.redhat.com/show_bug.cgi?id=173657
-
-%global _hardened_build 1
 %global minorversion 1.7
-%global xfceversion 4.16
+%global xfceversion 4.20
 
 Name:           xfce4-clipman-plugin
-Version:        1.7.0
+Version:        1.7.1
 Release:        %autorelease
 Summary:        Clipboard manager plugin for the Xfce panel
-
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
 URL:            http://goodies.xfce.org/projects/panel-plugins/%{name}
-Source0:        http://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
+Source0:        https://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  make
 BuildRequires:  gcc-c++
@@ -68,7 +63,8 @@ desktop-file-install \
 %{_libdir}/xfce4/panel/plugins/libclipman*
 %{_datadir}/applications/xfce4-clipman-settings.desktop
 %{_datadir}/applications/xfce4-clipman.desktop
-%{_datadir}/icons/hicolor/*/apps/%{name}.*
+%{_datadir}/icons/hicolor/*/apps/xfce4-clipman-plugin.*
+%{_datadir}/icons/hicolor/*/apps/clipman.*
 %{_datadir}/xfce4/panel/plugins/%{name}.desktop
 %{_datadir}/metainfo/xfce4-clipman.appdata.xml
 %{_datadir}/icons/hicolor/16x16/apps/clipman-symbolic.svg
