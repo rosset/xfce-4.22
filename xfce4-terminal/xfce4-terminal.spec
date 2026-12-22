@@ -2,7 +2,7 @@
 %global xfceversion 4.20
 
 Name:           xfce4-terminal
-Version:        1.2.0
+Version:        1.2.1
 Release:        %autorelease
 Summary:        Terminal Emulator for the Xfce Desktop environment
 
