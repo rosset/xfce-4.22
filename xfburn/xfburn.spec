@@ -1,13 +1,13 @@
 %global majorversion 0.8
 
 Name:           xfburn
-Version:        0.8.0
+Version:        0.8.1
 Release:        %autorelease
 Summary:        Simple CD burning tool for Xfce
 
 License:        GPL-2.0-or-later
 URL:            https://docs.xfce.org/apps/xfburn/start
-Source0:        https://archive.xfce.org/src/apps/%{name}/%{majorversion}/%{name}-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/src/apps/%{name}/%{majorversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-style-xsl
@@ -74,7 +74,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/org.xfce.
 
 
 %files -f %{name}.lang
-%doc AUTHORS ChangeLog NEWS TODO
+%doc AUTHORS NEWS
 %license COPYING
 %{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
@@ -84,7 +84,6 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/org.xfce.
 %{_datadir}/metainfo/org.xfce.%{name}.appdata.xml
 %dir %{_datadir}/%{name}/
 %{_datadir}/%{name}/*.ui
-%{_mandir}/man1/%{name}.*
 
 
 %changelog
