@@ -1,12 +1,10 @@
-%global _hardened_build 1
 %global minorversion 1.3
-%global xfceversion 4.18
+%global xfceversion 4.20
 
 Name:           xfce4-cpugraph-plugin
-Version:        1.3.0
+Version:        1.3.1
 Release:        %autorelease
 Summary:        CPU monitor for the Xfce panel
-
 License:        GPL-2.0-or-later
 URL:            https://goodies.xfce.org/projects/panel-plugins/%{name}
 Source0:        https://archive.xfce.org/src/panel-plugins/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
